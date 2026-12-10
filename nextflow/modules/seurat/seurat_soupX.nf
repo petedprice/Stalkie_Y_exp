@@ -9,10 +9,10 @@ process seurat_soupX {
 
 
     input: 
-    tuple val(species), val(sample), val(stage), val(sex), file("filtered_seurat.RData"), file("${sample}_crdata"), file("${sample}_initial_QC_plots")
+    tuple val(sample), file("filtered_seurat.RData"), file("${sample}_crdata"), file("${sample}_initial_QC_plots"), file("${sample}_web_summary.html")
 
     output:
-    tuple val(species), val(sample), val(stage), val(sex), file("seurat_soupX.RData")
+    tuple val(sample), file("seurat_soupX.RData")
 
     script:
     """    
@@ -23,7 +23,6 @@ process seurat_soupX {
 	filtered_seurat.RData \
 	. \
 	${task.cpus} \
-	${params.cellcycle_markers} \
 	${sample}_crdata/outs/raw_feature_bc_matrix
 
 

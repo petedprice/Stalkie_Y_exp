@@ -6,15 +6,15 @@ process cellranger_map_class {
 
     label 'samtoolsetc'
 
-    tag {'Cellranger_count_' + '_' + species + '_' + sample }
+    tag {'Cellranger_count_' + sample }
 
     publishDir 'read_type_mapping', mode: 'copy', overwrite: true, pattern: '*read_types*'
 
     input:
-    tuple val(species), val(sample), file("${sample}_crdata")
+    tuple val(sample), file("${sample}_crdata")
 
     output:
-    tuple val(species), val(sample), file("${sample}_read_types.tsv")
+    tuple val(sample), file("${sample}_read_types.tsv")
 
     script:
     """

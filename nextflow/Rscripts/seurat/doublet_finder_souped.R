@@ -16,11 +16,10 @@ load(args[1]) # path to soupX seurat RData
 output_path <- args[2]
 threads = as.numeric(args[3])-2
 samples="all"
-cellcycle <- read.csv(args[4], header = F)
-doublet_finder = args[5]
+doublet_finder = args[4]
 doublet_finder = T
 memory=340
-path_to_pd=args[6]
+path_to_pd=args[5]
 
 
 options(future.globals.maxSize = (memory*1000) * 1024^2)

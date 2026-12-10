@@ -12,9 +12,8 @@ load(args[1]) # path to filtered seurat RData
 output_path <- args[2]
 threads = as.numeric(args[3])-2
 samples="all"
-cellcycle <- read.csv(args[4], header = F)
 memory=340
-path_raw=args[5]
+path_raw=args[4]
 
 #make folders
 outdatapath = paste(output_path, "/outdata", sep = "")

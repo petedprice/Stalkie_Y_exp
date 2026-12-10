@@ -10,10 +10,10 @@ process seurat_doublet {
     publishDir 'seurat_objects', mode: 'copy', overwrite: true, pattern: '*RData'
 
     input: 
-    tuple val(species), val(sample), val(stage), val(sex), file("seurat_soupX.RData")
+    tuple val(sample), file("seurat_soupX.RData")
 
     output:
-    tuple val(species),  val(stage), val(sex), file("${sample}_${species}_${sex}_${stage}_doublet_seurat.RData")
+    tuple val(sample), file("${sample}_doublet_seurat.RData")
 
     script:
     """    
@@ -23,11 +23,10 @@ process seurat_doublet {
 	seurat_soupX.RData \
 	. \
 	${task.cpus} \
-	${params.cellcycle_markers} \
 	TRUE \
 	${projectDir}
- 	
-    mv outdata/doublet_seurat.RData  ./${sample}_${species}_${sex}_${stage}_doublet_seurat.RData
+	
+    mv outdata/doublet_seurat.RData  ./${sample}_doublet_seurat.RData
     """
 
 }

@@ -1,14 +1,15 @@
 process cellranger_mkref {
 
-    cpus = 16
-    memory = '128 GB'
-    time = '4h'
+    cpus 16
+    memory '256 GB'
+    time '4h'
 
     input:
-    tuple val(species), val(mt_contig), file("${species}.gtf"), file("${species}.fa")
+    file('ref.gtf')
 
     output:
-    tuple val(species), file("${species}_cellranger_reference")
+    file("cellranger_reference")
+    
     script:
     """
     #!/bin/bash
@@ -16,13 +17,13 @@ process cellranger_mkref {
     $params.cellranger telemetry disable 
 
     $params.cellranger mkgtf \
-	${species}.gtf \
-	cr_${species}.gtf
+	ref.gtf \
+	cr.gtf
 
     $params.cellranger mkref \
-	--genome=${species}_cellranger_reference \
-	--fasta=${species}.fa \
-        --genes=cr_${species}.gtf
+	--genome=cellranger_reference \
+	--fasta=$params.fasta \
+        --genes=cr.gtf
 
     """
 }
